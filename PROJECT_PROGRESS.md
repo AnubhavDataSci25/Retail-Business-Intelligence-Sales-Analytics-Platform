@@ -1,31 +1,37 @@
 # Project Progress Tracker — Retail Business Intelligence & Sales Analytics Platform
 
 **Last Updated:** 2026-11-27  
-**Current Phase:** Phase 1 — Business Understanding & Problem Definition  
-**Current Task:** Task 1 — Define Business Scenario  
-**Validation Status:** In Progress  
-**Next Approved Task:** Phase 1, Task 1 (Awaiting user review/confirmation before Task 2)
+**Current Phase:** Phase 2 — Data Acquisition & Understanding  
+**Current Task:** Task 1 & 2 Complete (Dataset Verified & Organized) → Moving to Task 3 (Inspect Dimensions & Columns)  
+**Validation Status:** Phase 2 Tasks 1–2 Validated  
+**Next Approved Task:** Phase 2, Task 3 — Inspect dimensions and columns of all 9 CSV files
 
 ---
 
-## Phase 1: Business Understanding & Problem Definition
+## Phase 1: Business Understanding & Problem Definition — [CLOSED / APPROVED TO PROCEED]
+- High-level business scenario, stakeholders, business objectives, and scope aligned.
+- User explicitly authorized moving to Phase 2 and creating `README.md`.
+
+---
+
+## Phase 2: Data Acquisition & Understanding — [IN PROGRESS]
 
 ### Completed Tasks
-- *(None yet — Phase 1 just initiated)*
+1. **Verify/Download all dataset files** — Confirmed all 9 Olist CSV files are present in `dataset/`.
+2. **Organize raw data** — Raw data isolated in `dataset/` and excluded from GitHub via `.gitignore`.
 
 ### Pending Tasks
-1. Define business scenario *(In Progress)*
-2. Identify stakeholders
-3. Define business objectives
-4. Identify analytical requirements
-5. Prepare 20–25 business questions
-6. Develop KPI dictionary
-7. Define project scope and limitations
+3. Inspect dimensions and columns *(Next)*
+4. Examine data types
+5. Identify keys (primary & foreign)
+6. Investigate relationships
+7. Build Entity Relationship Diagram (ERD)
+8. Create data dictionary
+9. Document table grain
 
 ---
 
 ## Upcoming Phases (Locked Until Explicit Approval)
-- [ ] Phase 2: Data Acquisition & Understanding
 - [ ] Phase 3: Data Quality Assessment & Cleaning
 - [ ] Phase 4: Database Design & SQL Implementation
 - [ ] Phase 5: Exploratory Data Analysis
@@ -40,10 +46,11 @@
 ## Files Created
 - `PROJECT_PROGRESS.md` — Project progress and milestone tracker.
 - `.gitignore` — Excludes `dataset/`, virtual environments, `.env` secrets, and temporary artifacts from GitHub.
+- `README.md` — Project overview, technology stack, 10-phase roadmap, and repository structure.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
-- Historical dataset scope: Brazilian E-Commerce Public Dataset by Olist (primarily 2016–2018), stored in `dataset/`.
+- Historical dataset scope: Brazilian E-Commerce Public Dataset by Olist (primarily 2016–2018), stored in `dataset/` and excluded from Git.
 
 ## Known Issues
 - None at this stage.
