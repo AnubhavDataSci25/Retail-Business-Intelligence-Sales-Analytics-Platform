@@ -2,9 +2,9 @@
 
 **Last Updated:** 2026-11-27  
 **Current Phase:** Phase 2 — Data Acquisition & Understanding  
-**Current Task:** Task 1 & 2 Complete (Dataset Verified & Organized) → Moving to Task 3 (Inspect Dimensions & Columns)  
-**Validation Status:** Phase 2 Tasks 1–2 Validated  
-**Next Approved Task:** Phase 2, Task 3 — Inspect dimensions and columns of all 9 CSV files
+**Current Task:** Task 3 Complete (Dimensions & Columns Inspected) → Moving to Task 4 (Examine Data Types)  
+**Validation Status:** Phase 2 Tasks 1–3 Validated  
+**Next Approved Task:** Phase 2, Task 4 — Examine data types across all 9 CSV files
 
 ---
 
@@ -19,10 +19,10 @@
 ### Completed Tasks
 1. **Verify/Download all dataset files** — Confirmed all 9 Olist CSV files are present in `dataset/`.
 2. **Organize raw data** — Raw data isolated in `dataset/` and excluded from GitHub via `.gitignore`.
+3. **Inspect dimensions and columns** — Executed `scripts/01_inspect_dimensions.py` across all 9 CSVs; verified exact row/column counts and column names.
 
 ### Pending Tasks
-3. Inspect dimensions and columns *(Next)*
-4. Examine data types
+4. Examine data types *(Next)*
 5. Identify keys (primary & foreign)
 6. Investigate relationships
 7. Build Entity Relationship Diagram (ERD)
@@ -47,10 +47,12 @@
 - `PROJECT_PROGRESS.md` — Project progress and milestone tracker.
 - `.gitignore` — Excludes `dataset/`, virtual environments, `.env` secrets, and temporary artifacts from GitHub.
 - `README.md` — Project overview, technology stack, 10-phase roadmap, and repository structure.
+- `scripts/01_inspect_dimensions.py` — Read-only script to inspect row counts, column counts, and column names of all 9 CSV files.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
 - Historical dataset scope: Brazilian E-Commerce Public Dataset by Olist (primarily 2016–2018), stored in `dataset/` and excluded from Git.
+- Python runtime: `E:\python\python.exe` (Anaconda environment with `pandas` installed).
 
 ## Known Issues
 - None at this stage.
