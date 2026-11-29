@@ -2,9 +2,9 @@
 
 **Last Updated:** 2026-11-27  
 **Current Phase:** Phase 2 — Data Acquisition & Understanding  
-**Current Task:** Task 3 Complete (Dimensions & Columns Inspected) → Moving to Task 4 (Examine Data Types)  
-**Validation Status:** Phase 2 Tasks 1–3 Validated  
-**Next Approved Task:** Phase 2, Task 4 — Examine data types across all 9 CSV files
+**Current Task:** Task 4 Complete (Data Types & Nulls Inspected) → Moving to Task 5 (Identify Primary & Foreign Keys)  
+**Validation Status:** Phase 2 Tasks 1–4 Validated  
+**Next Approved Task:** Phase 2, Task 5 — Identify primary and foreign keys across all 9 tables
 
 ---
 
@@ -20,9 +20,10 @@
 1. **Verify/Download all dataset files** — Confirmed all 9 Olist CSV files are present in `dataset/`.
 2. **Organize raw data** — Raw data isolated in `dataset/` and excluded from GitHub via `.gitignore`.
 3. **Inspect dimensions and columns** — Executed `scripts/01_inspect_dimensions.py` across all 9 CSVs; verified exact row/column counts and column names.
+4. **Examine data types** — Executed `scripts/02_inspect_dtypes.py` across all 9 CSVs; documented inferred Pandas `dtypes`, null counts, and null percentages.
 
 ### Pending Tasks
-4. Examine data types *(Next)*
+5. Identify keys (primary & foreign) *(Next)*
 5. Identify keys (primary & foreign)
 6. Investigate relationships
 7. Build Entity Relationship Diagram (ERD)
@@ -48,6 +49,7 @@
 - `.gitignore` — Excludes `dataset/`, virtual environments, `.env` secrets, and temporary artifacts from GitHub.
 - `README.md` — Project overview, technology stack, 10-phase roadmap, and repository structure.
 - `scripts/01_inspect_dimensions.py` — Read-only script to inspect row counts, column counts, and column names of all 9 CSV files.
+- `scripts/02_inspect_dtypes.py` — Read-only script to inspect inferred Pandas data types and null counts/percentages across all 9 CSV files.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
