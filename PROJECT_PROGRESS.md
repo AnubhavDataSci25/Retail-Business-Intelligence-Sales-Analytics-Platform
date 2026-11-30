@@ -2,9 +2,9 @@
 
 **Last Updated:** 2026-11-27  
 **Current Phase:** Phase 2 — Data Acquisition & Understanding  
-**Current Task:** Task 4 Complete (Data Types & Nulls Inspected) → Moving to Task 5 (Identify Primary & Foreign Keys)  
-**Validation Status:** Phase 2 Tasks 1–4 Validated  
-**Next Approved Task:** Phase 2, Task 5 — Identify primary and foreign keys across all 9 tables
+**Current Task:** Task 6 Complete (Relationships & Referential Coverage Verified) → Moving to Task 7 (Build Entity Relationship Diagram)  
+**Validation Status:** Phase 2 Tasks 1–6 Validated  
+**Next Approved Task:** Phase 2, Task 7 — Build Entity Relationship Diagram (ERD)
 
 ---
 
@@ -21,9 +21,11 @@
 2. **Organize raw data** — Raw data isolated in `dataset/` and excluded from GitHub via `.gitignore`.
 3. **Inspect dimensions and columns** — Executed `scripts/01_inspect_dimensions.py` across all 9 CSVs; verified exact row/column counts and column names.
 4. **Examine data types** — Executed `scripts/02_inspect_dtypes.py` across all 9 CSVs; documented inferred Pandas `dtypes`, null counts, and null percentages.
+5. **Identify keys (primary & foreign)** — Executed `scripts/03_check_keys.py`; verified single/composite PKs across all 9 tables (discovered `review_id` is not unique alone, `['review_id', 'order_id']` is unique; `geolocation` has 19,015 unique zip prefixes across 1,000,163 rows; 96,096 unique customers across 99,441 orders).
+6. **Investigate relationships** — Executed `scripts/04_check_relationships.py`; verified 0 orphans on all core transactional FKs, discovered 2 unmapped categories (`pc_gamer`, `portateis_cozinha_e_preparadores_de_alimentos`), 157 customer zip orphans, and 7 seller zip orphans.
 
 ### Pending Tasks
-5. Identify keys (primary & foreign) *(Next)*
+7. Build Entity Relationship Diagram (ERD) *(Next)*
 5. Identify keys (primary & foreign)
 6. Investigate relationships
 7. Build Entity Relationship Diagram (ERD)
@@ -50,6 +52,8 @@
 - `README.md` — Project overview, technology stack, 10-phase roadmap, and repository structure.
 - `scripts/01_inspect_dimensions.py` — Read-only script to inspect row counts, column counts, and column names of all 9 CSV files.
 - `scripts/02_inspect_dtypes.py` — Read-only script to inspect inferred Pandas data types and null counts/percentages across all 9 CSV files.
+- `scripts/03_check_keys.py` — Read-only script to verify primary and composite key uniqueness across all 9 CSV files.
+- `scripts/04_check_relationships.py` — Read-only script to verify foreign-key referential coverage and detect orphan keys across all 9 CSV files.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
