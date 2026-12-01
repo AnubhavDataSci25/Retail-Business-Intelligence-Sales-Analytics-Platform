@@ -1,10 +1,10 @@
 # Project Progress Tracker — Retail Business Intelligence & Sales Analytics Platform
 
-**Last Updated:** 2026-11-27  
-**Current Phase:** Phase 2 — Data Acquisition & Understanding  
-**Current Task:** Task 6 Complete (Relationships & Referential Coverage Verified) → Moving to Task 7 (Build Entity Relationship Diagram)  
-**Validation Status:** Phase 2 Tasks 1–6 Validated  
-**Next Approved Task:** Phase 2, Task 7 — Build Entity Relationship Diagram (ERD)
+**Last Updated:** 2026-12-01  
+**Current Phase:** Phase 2 — Data Acquisition & Understanding *(COMPLETE — Awaiting Approval for Phase 3)*  
+**Current Task:** Phase 2 Complete (All 9 Tasks Validated)  
+**Validation Status:** Phase 2 Tasks 1–9 Validated  
+**Next Approved Task:** Awaiting user approval to start Phase 3 (Data Quality Assessment & Cleaning)
 
 ---
 
@@ -14,7 +14,7 @@
 
 ---
 
-## Phase 2: Data Acquisition & Understanding — [IN PROGRESS]
+## Phase 2: Data Acquisition & Understanding — [COMPLETED]
 
 ### Completed Tasks
 1. **Verify/Download all dataset files** — Confirmed all 9 Olist CSV files are present in `dataset/`.
@@ -23,9 +23,12 @@
 4. **Examine data types** — Executed `scripts/02_inspect_dtypes.py` across all 9 CSVs; documented inferred Pandas `dtypes`, null counts, and null percentages.
 5. **Identify keys (primary & foreign)** — Executed `scripts/03_check_keys.py`; verified single/composite PKs across all 9 tables (discovered `review_id` is not unique alone, `['review_id', 'order_id']` is unique; `geolocation` has 19,015 unique zip prefixes across 1,000,163 rows; 96,096 unique customers across 99,441 orders).
 6. **Investigate relationships** — Executed `scripts/04_check_relationships.py`; verified 0 orphans on all core transactional FKs, discovered 2 unmapped categories (`pc_gamer`, `portateis_cozinha_e_preparadores_de_alimentos`), 157 customer zip orphans, and 7 seller zip orphans.
+7. **Build Entity Relationship Diagram (ERD)** — Created `docs/02_erd_and_relationships.md` with Mermaid `erDiagram` and verified join/cardinality matrix.
+8. **Create data dictionary** — Created `docs/03_data_dictionary.md` documenting all 52 columns across all 9 tables with raw dtypes, null counts, target SQL types, and business definitions.
+9. **Document table grain** — Created `docs/04_table_grain_and_inventory.md` with consolidated inventory, table grain, metric-to-grain mapping, and anti-duplication join rules.
 
 ### Pending Tasks
-7. Build Entity Relationship Diagram (ERD) *(Next)*
+- *(None — Phase 2 complete)*
 5. Identify keys (primary & foreign)
 6. Investigate relationships
 7. Build Entity Relationship Diagram (ERD)
@@ -54,6 +57,9 @@
 - `scripts/02_inspect_dtypes.py` — Read-only script to inspect inferred Pandas data types and null counts/percentages across all 9 CSV files.
 - `scripts/03_check_keys.py` — Read-only script to verify primary and composite key uniqueness across all 9 CSV files.
 - `scripts/04_check_relationships.py` — Read-only script to verify foreign-key referential coverage and detect orphan keys across all 9 CSV files.
+- `docs/02_erd_and_relationships.md` — Mermaid ERD and empirically verified relationship/join matrix for all 9 tables.
+- `docs/03_data_dictionary.md` — Comprehensive 52-column Data Dictionary across all 9 datasets.
+- `docs/04_table_grain_and_inventory.md` — Consolidated data inventory, table grain, metric-to-grain mapping, and anti-duplication join rules.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
