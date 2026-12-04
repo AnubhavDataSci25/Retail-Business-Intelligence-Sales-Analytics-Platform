@@ -2,9 +2,9 @@
 
 **Last Updated:** 2026-12-02  
 **Current Phase:** Phase 3 — Data Quality Assessment & Cleaning  
-**Current Task:** Task 2 Complete (Duplicate Detection) → Moving to Task 3 (Data Type Validation)  
-**Validation Status:** Phase 3 Tasks 1–2 Validated  
-**Next Approved Task:** Phase 3, Task 3 — Validate data types, timestamp parsing, and numeric/zip formatting across all 9 tables
+**Current Task:** Task 5 Complete (Date Validation) → Moving to Task 6 (Referential Integrity Checks)  
+**Validation Status:** Phase 3 Tasks 1–5 Validated  
+**Next Approved Task:** Phase 3, Task 6 — Deep referential integrity checks (orders without items/payments/reviews, payment vs. item total reconciliation)
 
 ---
 
@@ -37,9 +37,12 @@
 ### Completed Tasks
 1. **Missing-value analysis** — Executed `scripts/05_missing_value_analysis.py`; reconciled all order timestamp nulls by `order_status` (found 8 `delivered` orders missing delivery date and 6 `canceled` orders with delivery dates), confirmed 610 null-category products account for 1,603 items (`179,535.28` item price), and found 29 whitespace-only review comments.
 2. **Duplicate detection** — Executed `scripts/06_duplicate_detection.py`; confirmed 0 exact duplicates in 8/9 tables, 261,831 exact duplicates in `geolocation` (max 1,146 rows per zip), and 3 `sellers` + 73,442 `geolocation` non-ASCII city names.
+3. **Data type validation** — Executed `scripts/07_validate_dtypes.py`; confirmed 0 timestamp parse failures across all 8 datetime columns, 0 fractional values in nullable product count columns, and valid 5-digit zip bounds (`1001`–`99990`).
+4. **Outlier investigation** — Executed `scripts/08_outlier_investigation.py`; confirmed 0 negative values across all numeric columns, 383 zero-freight items (free shipping), 2 zero-installment & 9 zero-value payments, 4 zero-weight products, and 42 geolocation coordinates outside Brazil's bounding box.
+5. **Date validation** — Executed `scripts/09_date_validation.py`; confirmed purchase range `2016-09-04` to `2018-10-17`, 0 negative end-to-end delivery times (`delivered < purchase`), 0 `approved < purchase`, 1,359 `carrier < approved`, 166 `carrier < purchase`, and 23 `delivered < carrier`.
 
 ### Pending Tasks
-3. Data type validation *(Next)*
+6. Referential integrity checks *(Next)*
 3. Data type validation
 4. Outlier investigation
 5. Date validation
@@ -75,6 +78,9 @@
 - `docs/04_table_grain_and_inventory.md` — Consolidated data inventory, table grain, metric-to-grain mapping, and anti-duplication join rules.
 - `scripts/05_missing_value_analysis.py` — Diagnostic script breaking down order nulls by status, product null revenue impact, and whitespace-only strings.
 - `scripts/06_duplicate_detection.py` — Diagnostic script checking exact full-row duplicates, geolocation multiplicity, and city/state consistency.
+- `scripts/07_validate_dtypes.py` — Diagnostic script validating timestamp parseability, nullable integer integrity, and zip-prefix bounds.
+- `scripts/08_outlier_investigation.py` — Diagnostic script profiling numeric quantiles, zero/negative anomalies, and out-of-Brazil geolocation coordinates.
+- `scripts/09_date_validation.py` — Diagnostic script verifying historical date bounds and chronological order/review timestamp sequences.
 
 ## Technical Decisions
 - Technology stack locked to Python, Pandas, NumPy, PostgreSQL, Plotly, and Dash (no Power BI / DAX).
