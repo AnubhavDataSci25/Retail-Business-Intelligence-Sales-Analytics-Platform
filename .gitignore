@@ -1,5 +1,6 @@
 # Dataset (excluded from GitHub repository)
 dataset/
+data_cleaned/
 
 # Environment variables & secrets
 .env

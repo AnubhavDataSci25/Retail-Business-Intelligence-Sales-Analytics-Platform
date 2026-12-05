@@ -34,7 +34,8 @@ A multi-seller e-commerce marketplace generates transactional data across orders
 
 - [x] **Phase 1:** Business Understanding & Problem Definition *(Completed — Scope, stakeholders, and objectives aligned)*
 - [x] **Phase 2:** Data Acquisition & Understanding *(Completed — All 9 CSVs inventoried, keys/relationships verified, ERD & Data Dictionary documented)*
-- [ ] **Phase 3:** Data Quality Assessment & Cleaning *(Pending Approval)*
+- [x] **Phase 3:** Data Quality Assessment & Cleaning *(Completed — All 9 datasets audited, cleaned to `data_cleaned/`, and validated)*
+- [ ] **Phase 4:** Database Design & SQL Implementation *(Pending Approval)*
 - [ ] **Phase 4:** Database Design & SQL Implementation
 - [ ] **Phase 5:** Exploratory Data Analysis (EDA)
 - [ ] **Phase 6:** Advanced Business & Customer Analytics
@@ -60,9 +61,10 @@ To run locally, place all 9 Olist CSV files inside the `dataset/` directory (ign
 ```text
 .
 ├── dataset/               # Raw Olist CSV files (ignored by .gitignore)
-├── docs/                  # Architecture, ERD, Data Dictionary & Grain docs
-├── scripts/               # Modular Python inspection & profiling scripts
-├── .gitignore             # Excludes dataset/, .env, venv, and temporary files
+├── data_cleaned/          # Cleaned & validated CSVs (ignored by .gitignore)
+├── docs/                  # Architecture, ERD, Data Dictionary, Grain & Quality Logs
+├── scripts/               # Modular Python inspection, cleaning & validation scripts
+├── .gitignore             # Excludes dataset/, data_cleaned/, .env, venv, temp files
 ├── PROJECT_PROGRESS.md    # Live phase-by-phase progress & decision log
 └── README.md              # Project overview, roadmap, and documentation
 ```
